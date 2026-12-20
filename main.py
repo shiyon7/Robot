@@ -16,8 +16,31 @@ class Robot:
     def close(self):
         self.ser.close()
 
+class RobotSimule:
+    """Imite l'Arduino : même interface que Robot, sans matériel."""
+
+    def __init__(self):
+        self.reponse = ""
+
+    def send(self, message):
+        print(f"[SIMU] reçu : {message}")
+        # Même logique que le code Arduino : il renvoie "Recu : ..."
+        self.reponse = "Recu : " + message
+
+    def receive(self):
+        reponse, self.reponse = self.reponse, ""
+        return reponse
+
+    def close(self):
+        print("[SIMU] fermé")
+
 port = sys.argv[1] if len(sys.argv) > 1 else 'COM3'
-robot = Robot(port)
+
+if port == "sim":
+    robot = RobotSimule()
+else:
+    robot = Robot(port)
+
 try:
     robot.send("Hello, Arduino!")
     print(robot.receive())
