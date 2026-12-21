@@ -10,7 +10,7 @@ int main() {
 
     serial.set_option(serial_port_base::baud_rate(9600));
 
-    std::cout << "Connecte !" << std::endl;
+    std::cout << "Connecté !" << std::endl;
 
     write(serial, buffer("Hello, Arduino!\n"));
 
@@ -22,7 +22,7 @@ int main() {
 
     std::getline(input, message);
 
-    std::cout << "Recu : " << message << std::endl;
+    std::cout << "Reçu : " << message << std::endl;
 
     serial.close();
 }
