@@ -12,7 +12,6 @@ class Robot:
 
     def receive(self):
         message = self.ser.readline().decode().strip()
-        print("DEBUG : message reçu =", repr(message))
         return message
     
     def close(self):
