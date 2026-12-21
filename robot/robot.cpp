@@ -12,17 +12,20 @@ int main() {
 
     std::cout << "Connecté !" << std::endl;
 
-    write(serial, buffer("Hello, Arduino!\n"));
-
+    // Recevoir le message Python
     streambuf response;
     read_until(serial, response, '\n');
 
     std::istream input(&response);
     std::string message;
-
     std::getline(input, message);
 
     std::cout << "Reçu : " << message << std::endl;
+    
+    // Répondre à Python
+    write(serial, buffer("Bonjour Python !\n"));
 
+    std::cout << "Réponse envoyée !" << std::endl;
+    
     serial.close();
 }

@@ -11,7 +11,9 @@ class Robot:
         self.ser.write((message + "\n").encode())
 
     def receive(self):
-        return self.ser.readline().decode().strip()
+        message = self.ser.readline().decode().strip()
+        print("DEBUG : message reçu =", repr(message))
+        return message
     
     def close(self):
         self.ser.close()

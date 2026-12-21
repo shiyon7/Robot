@@ -11,6 +11,7 @@ else:
 
 try:
     robot.send("Hello, Arduino!")
-    print(robot.receive())
+    message = robot.receive()
+    print("répons de c++ : ", message)
 finally:
     robot.close()
