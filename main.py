@@ -9,9 +9,19 @@ if port == "sim":
 else:
     robot = Robot(port)
 
+def lire_mesures():
+    return [int(x) for x in robot.receive().split(",")]
+
+precedent = np.array(lire_mesures())
+
 try:
-    robot.send("Hello, Arduino!")
-    message = robot.receive()
-    print("répons de c++ : ", message)
+    while True:
+        actuel = np.array(lire_mesures)
+        diff = actuel - precedent
+        if np.all(diff == 0):
+            robot.send("vert")
+        if np.all(diff > 0):
+            robot.send("rouge")
+        precedent = actuel
 finally:
     robot.close()
