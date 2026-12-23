@@ -36,4 +36,5 @@ void loop() {
         digitalWrite(LED_R, LOW);
         digitalWrite(LED_V, HIGH);
     }
+    delay(200);
 }
