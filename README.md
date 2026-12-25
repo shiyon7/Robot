@@ -9,10 +9,10 @@ Allume une led verte si un obstacle se trouve devant le capteur
 - Lancement : python main.py "Port"
 
 ## Python -> Arduino (ordres)
-type : commande :actions
-rouge : allume la led rouge
-vert allume la led verte
+- type : commande :actions
+- rouge : allume la led rouge
+- vert allume la led verte
 
 ## Arduino -> Python (informations)
-type: message :signification
-dist : distance donné par le capteur
+- type: message :signification
+- dist : distance donné par le capteur
